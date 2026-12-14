@@ -4,7 +4,7 @@
   </h2>
 
   <v-row>
-    <v-col cols="2">
+    <v-col cols="6">
       <v-select
         v-model="selectedMonth"
         density="compact"
@@ -13,7 +13,7 @@
         return-object
       />
     </v-col>
-    <v-col cols="2">
+    <v-col cols="6">
       <v-text-field
         v-model="selectedYear"
         density="compact"

@@ -1,94 +1,94 @@
 <template>
   <v-btn @click="saveTimes" text="Save" />
-  <v-table density="compact">
-    <thead>
-      <tr>
-        <th
-          v-for="header in headers"
-          :key="header.key"
-          :class="header.class"
-          v-html="header.title"
-        />
-      </tr>
-    </thead>
-    <tbody>
-      <tr
-        v-for="row in tableRowData"
-        :key="row.name + row.number + props.year"
-        :class="row.name"
-      >
-        <td>
-          {{ row.name }}
-        </td>
-        <td class="text-center">
-          {{ row.number }}
-        </td>
-        <td class="text-center">
-          {{ row.hijriNumber }}
-        </td>
-        <td class="text-center">
-          <TimeInput
-            v-model="times[row.number]['fajr']"
-            @update="(time) => handleTimeUpdated(time, row.number, 'fajr')"
+  <v-data-table density="compact" height="300px" fixed-header>
+      <thead>
+        <tr>
+          <th
+            v-for="header in headers"
+            :key="header.key"
+            :class="header.class"
+            v-html="header.title"
           />
-        </td>
-        <td class="text-center">
-          <TimeInput
-            v-model="times[row.number]['fajrJamaaah']"
-            @update="(time) => handleTimeUpdated(time, row.number, 'fajrJamaaah')"
-          />
-        </td>
-        <td class="text-center">
-          <TimeInput
-            v-model="times[row.number]['sunrise']"
-            @update="(time) => handleTimeUpdated(time, row.number, 'sunrise')"
-          />
-        </td>
-        <td class="text-center">
-          <TimeInput
-            v-model="times[row.number]['dhuhr']"
-            @update="(time) => handleTimeUpdated(time, row.number, 'dhuhr')"
-          />
-        </td>
-        <td class="text-center">
-          <TimeInput
-            v-model="times[row.number]['dhuhrJamaaah']"
-            @update="(time) => handleTimeUpdated(time, row.number, 'dhuhrJamaaah')"
-          />
-        </td>
-        <td class="text-center">
-          <TimeInput
-            v-model="times[row.number]['asr']"
-            @update="(time) => handleTimeUpdated(time, row.number, 'asr')"
-          />
-        </td>
-        <td class="text-center">
-          <TimeInput
-            v-model="times[row.number]['asrJamaaah']"
-            @update="(time) => handleTimeUpdated(time, row.number, 'asrJamaaah')"
-          />
-        </td>
-        <td class="text-center">
-          <TimeInput
-            v-model="times[row.number]['maghrib']"
-            @update="(time) => handleTimeUpdated(time, row.number, 'maghrib')"
-          />
-        </td>
-        <td class="text-center">
-          <TimeInput
-            v-model="times[row.number]['isha']"
-            @update="(time) => handleTimeUpdated(time, row.number, 'isha')"
-          />
-        </td>
-        <td class="text-right">
-          <TimeInput
-            v-model="times[row.number]['ishaJamaaah']"
-            @update="(time) => handleTimeUpdated(time, row.number, 'ishaJamaaah')"
-          />
-        </td>
-      </tr>
-    </tbody>
-  </v-table>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          v-for="row in tableRowData"
+          :key="row.name + row.number + props.year"
+          :class="row.name"
+        >
+          <td>
+            {{ row.name }}
+          </td>
+          <td class="text-center">
+            {{ row.number }}
+          </td>
+          <td class="text-center">
+            {{ row.hijriNumber }}
+          </td>
+          <td class="text-center">
+            <TimeInput
+              v-model="times[row.number]['fajr']"
+              @update="(time) => handleTimeUpdated(time, row.number, 'fajr')"
+            />
+          </td>
+          <td class="text-center">
+            <TimeInput
+              v-model="times[row.number]['fajrJamaaah']"
+              @update="(time) => handleTimeUpdated(time, row.number, 'fajrJamaaah')"
+            />
+          </td>
+          <td class="text-center">
+            <TimeInput
+              v-model="times[row.number]['sunrise']"
+              @update="(time) => handleTimeUpdated(time, row.number, 'sunrise')"
+            />
+          </td>
+          <td class="text-center">
+            <TimeInput
+              v-model="times[row.number]['dhuhr']"
+              @update="(time) => handleTimeUpdated(time, row.number, 'dhuhr')"
+            />
+          </td>
+          <td class="text-center">
+            <TimeInput
+              v-model="times[row.number]['dhuhrJamaaah']"
+              @update="(time) => handleTimeUpdated(time, row.number, 'dhuhrJamaaah')"
+            />
+          </td>
+          <td class="text-center">
+            <TimeInput
+              v-model="times[row.number]['asr']"
+              @update="(time) => handleTimeUpdated(time, row.number, 'asr')"
+            />
+          </td>
+          <td class="text-center">
+            <TimeInput
+              v-model="times[row.number]['asrJamaaah']"
+              @update="(time) => handleTimeUpdated(time, row.number, 'asrJamaaah')"
+            />
+          </td>
+          <td class="text-center">
+            <TimeInput
+              v-model="times[row.number]['maghrib']"
+              @update="(time) => handleTimeUpdated(time, row.number, 'maghrib')"
+            />
+          </td>
+          <td class="text-center">
+            <TimeInput
+              v-model="times[row.number]['isha']"
+              @update="(time) => handleTimeUpdated(time, row.number, 'isha')"
+            />
+          </td>
+          <td class="text-right">
+            <TimeInput
+              v-model="times[row.number]['ishaJamaaah']"
+              @update="(time) => handleTimeUpdated(time, row.number, 'ishaJamaaah')"
+            />
+          </td>
+        </tr>
+      </tbody>
+  </v-data-table>
 </template>
 
 <script setup>

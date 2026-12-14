@@ -1,9 +1,11 @@
 name: CI
 
 on:
-  push:
-    branches: [ "main" ]
+  # Automatic deployment is disabled for now. Uncomment to deploy on every push to main.
+  # push:
+  #   branches: [ "main" ]
 
+  # Manual runs only, from the Actions tab on GitHub.
   workflow_dispatch:
 
 jobs:

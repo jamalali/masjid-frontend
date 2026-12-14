@@ -24,7 +24,7 @@ const routes = [
     ],
   },
   {
-    component: () => import('@/layouts/Protected.vue'),
+    component: () => import('@/layouts/Private.vue'),
     children: [
       {
         path: '/dashboard',

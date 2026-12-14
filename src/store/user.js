@@ -15,6 +15,12 @@ export const useUserStore = defineStore('user', () => {
   let email = ref(null)
   let name = ref(null)
 
+  let authenticating = ref(false)
+  let loginErrors = ref([])
+
+  let registering = ref(false)
+  let registerErrors = ref([])
+
   function $reset() {
     isAuthenticated.value = false
     id.value = null
@@ -23,25 +29,43 @@ export const useUserStore = defineStore('user', () => {
   }
 
   function register(payload) {
-    axios.get('http://localhost:8000/sanctum/csrf-cookie').then(response => {
+    registering.value = true
+    registerErrors.value = []
+
+    axios.get('http://localhost:8000/sanctum/csrf-cookie').then(() => {
       axios.post('http://localhost:8000/register', payload)
-        .then((response) => {
-          console.log(response)
+        .then(() => {
+          registering.value = false
+          get()
         })
-        .catch((error) => {
-          console.log(error)
+        .catch(({ response }) => {
+          const groupedErrors = response.data.errors
+
+          for (const errorGroup in groupedErrors) {
+            groupedErrors[errorGroup].forEach(err => {
+              registerErrors.value.push(err)
+            })
+          }
+
+          registering.value = false
         })
     })
   }
 
   function authenticate(payload) {
+    authenticating.value = true
+    loginErrors.value = []
+
     axios.get('http://localhost:8000/sanctum/csrf-cookie').then(() => {
       axios.post('http://localhost:8000/login', payload)
         .then(() => {
+          authenticating.value = false
           get()
         })
-        .catch((error) => {
-          console.log(error)
+        .catch(({ response }) => {
+          const msg = response.data.message
+          loginErrors.value.push(msg)
+          authenticating.value = false
         })
     })
   }
@@ -72,6 +96,10 @@ export const useUserStore = defineStore('user', () => {
 
   return {
     isAuthenticated,
+    loginErrors,
+    authenticating,
+    registerErrors,
+    registering,
     id,
     email,
     name,

@@ -1,10 +1,19 @@
 <template>
   <v-app>
-    <public-bar />
     <v-main>
-      <v-container fluid>
+      <v-container class="fill-height" fluid>
         <v-row>
           <v-col>
+            <div class="mb-5 text-center">
+              <v-icon
+                icon="mdi-mosque-outline"
+                size="100"
+                color="light-blue-lighten-1"
+              ></v-icon>
+              <h1>
+                Our Masjid
+              </h1>
+            </div>
             <router-view />
           </v-col>
         </v-row>
@@ -12,7 +21,3 @@
     </v-main>
   </v-app>
 </template>
-
-<script setup>
-  import PublicBar from './components/public/AppBar.vue'
-</script>
