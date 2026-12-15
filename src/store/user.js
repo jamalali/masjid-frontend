@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
 axios.defaults.withCredentials = true
+axios.defaults.withXSRFToken = true
 axios.defaults.headers = {
   'Content-Type': 'application/json',
   'Accept': 'application/json'
