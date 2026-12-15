@@ -1,5 +1,5 @@
 <template>
-  <v-row justify="center">
+  <v-row class="justify-center">
     <v-col>
       <v-card elevation="4" :loading="registering" style="max-width:400px;" class="mx-auto">
         <v-card-title tag="h1" class="font-weight-black text-center">
@@ -9,7 +9,7 @@
         <v-card-text>
           <v-alert v-if="registerErrors.length" type="error" class="mb-5" icon="mdi-alert-circle-outline">
             <ul>
-              <li v-for="registerError in registerErrors" v-text="registerError"></li>
+              <li v-for="(registerError, i) in registerErrors" :key="i" v-text="registerError"></li>
             </ul>
           </v-alert>
 

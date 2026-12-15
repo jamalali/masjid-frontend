@@ -233,7 +233,7 @@
     const date = new Date(props.year, props.month - 1, 1)
     const monthNum = date.getMonth()
     let days = []
-    let hijriNum = null
+    let hijriNum
 
     let hijriMonth = getHijri(date, 'month')
     thisHijriMonth.value = hijriMonth

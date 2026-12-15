@@ -9,7 +9,7 @@
         <v-card-text>
           <v-alert v-if="loginErrors.length" type="error" class="mb-5" icon="mdi-alert-circle-outline">
             <ul>
-              <li v-for="loginError in loginErrors" v-text="loginError"></li>
+              <li v-for="(loginError, i) in loginErrors" :key="i" v-text="loginError"></li>
             </ul>
           </v-alert>
 

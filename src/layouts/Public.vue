@@ -1,7 +1,7 @@
 <template>
   <v-app>
     <v-main>
-      <v-container class="fill-height" fluid>
+      <v-container class="fill-height d-flex align-center flex-wrap" fluid>
         <v-row>
           <v-col>
             <div class="mb-5 text-center">
