@@ -1,5 +1,6 @@
 <template>
-  <div class="d-flex">
+  <span v-if="readonly">{{ time }}</span>
+  <div v-else class="d-flex">
     <select :value="selectedHour" @change="handleHoursChange">
       <option v-for="hour in hours" :key="hour" class="text-right">
         {{ hour }}
@@ -16,7 +17,10 @@
 
 <script>
   export default {
-    props: ['modelValue'],
+    props: {
+      modelValue: String,
+      readonly: Boolean
+    },
     emits: ['update'],
     data () {
       return {

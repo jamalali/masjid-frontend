@@ -5,7 +5,7 @@
 
   <router-link :to="{name: 'prayer-times-all'}">&lt; View all</router-link>
 
-  <TimetableMonth v-if="timetable" :month="timetable.month" :year="timetable.year" :data="timetable.data" />
+  <TimetableMonth v-if="timetable" :month="timetable.month" :year="timetable.year" :data="timetable.data" readonly />
 </template>
 
 <script setup>

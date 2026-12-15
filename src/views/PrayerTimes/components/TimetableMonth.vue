@@ -1,5 +1,5 @@
 <template>
-  <v-btn @click="saveTimes" text="Save" />
+  <v-btn v-if="!readonly" @click="saveTimes" text="Save" />
   <v-data-table density="compact" height="300px" fixed-header>
       <thead>
         <tr>
@@ -28,60 +28,70 @@
           </td>
           <td class="text-center">
             <TimeInput
+              :readonly="readonly"
               v-model="times[row.number]['fajr']"
               @update="(time) => handleTimeUpdated(time, row.number, 'fajr')"
             />
           </td>
           <td class="text-center">
             <TimeInput
+              :readonly="readonly"
               v-model="times[row.number]['fajrJamaaah']"
               @update="(time) => handleTimeUpdated(time, row.number, 'fajrJamaaah')"
             />
           </td>
           <td class="text-center">
             <TimeInput
+              :readonly="readonly"
               v-model="times[row.number]['sunrise']"
               @update="(time) => handleTimeUpdated(time, row.number, 'sunrise')"
             />
           </td>
           <td class="text-center">
             <TimeInput
+              :readonly="readonly"
               v-model="times[row.number]['dhuhr']"
               @update="(time) => handleTimeUpdated(time, row.number, 'dhuhr')"
             />
           </td>
           <td class="text-center">
             <TimeInput
+              :readonly="readonly"
               v-model="times[row.number]['dhuhrJamaaah']"
               @update="(time) => handleTimeUpdated(time, row.number, 'dhuhrJamaaah')"
             />
           </td>
           <td class="text-center">
             <TimeInput
+              :readonly="readonly"
               v-model="times[row.number]['asr']"
               @update="(time) => handleTimeUpdated(time, row.number, 'asr')"
             />
           </td>
           <td class="text-center">
             <TimeInput
+              :readonly="readonly"
               v-model="times[row.number]['asrJamaaah']"
               @update="(time) => handleTimeUpdated(time, row.number, 'asrJamaaah')"
             />
           </td>
           <td class="text-center">
             <TimeInput
+              :readonly="readonly"
               v-model="times[row.number]['maghrib']"
               @update="(time) => handleTimeUpdated(time, row.number, 'maghrib')"
             />
           </td>
           <td class="text-center">
             <TimeInput
+              :readonly="readonly"
               v-model="times[row.number]['isha']"
               @update="(time) => handleTimeUpdated(time, row.number, 'isha')"
             />
           </td>
           <td class="text-right">
             <TimeInput
+              :readonly="readonly"
               v-model="times[row.number]['ishaJamaaah']"
               @update="(time) => handleTimeUpdated(time, row.number, 'ishaJamaaah')"
             />
@@ -96,17 +106,19 @@
   import debounce from 'lodash.debounce'
   import TimeInput from './TimeInput'
   import axios from 'axios'
+  import { getMonthName } from '@/helpers/timetables'
 
   const props = defineProps({
-    month: Object,
-    year: String,
-    data: Object
+    month: Number, // 1-12
+    year: [String, Number],
+    data: Object,
+    readonly: Boolean
   })
 
   let times = ref({})
   let thisHijriMonth = ref(null)
   let nextHijriMonth = ref(null)
-  let tableRowData = []
+  let tableRowData = ref([])
 
   const daysOfTheWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
@@ -190,12 +202,8 @@
     return headers
   })
 
-  const dateObj = computed(() => {
-    return (props.month != null) ? new Date(props.year, props.month.value, 1) : ''
-  })
-
   const currentMonthName = computed(() => {
-    return (props.month != null) ? props.month.title : ''
+    return (props.month != null) ? getMonthName(props.month) : ''
   })
 
   const hijriMonthRange = computed(() => {
@@ -222,34 +230,33 @@
   function buildTableRowData() {
     if (props.month == null) return
 
-    let monthNum = dateObj.value.getMonth()
+    const date = new Date(props.year, props.month - 1, 1)
+    const monthNum = date.getMonth()
     let days = []
     let hijriNum = null
 
-    let hijriMonth = getHijri(dateObj.value, 'month')
+    let hijriMonth = getHijri(date, 'month')
     thisHijriMonth.value = hijriMonth
+    nextHijriMonth.value = null
 
-    while (parseInt(props.month.value) === monthNum) {
-      hijriNum = getHijri(dateObj.value, 'day')
-      hijriMonth = getHijri(dateObj.value, 'month')
+    while (date.getMonth() === monthNum) {
+      hijriNum = getHijri(date, 'day')
+      hijriMonth = getHijri(date, 'month')
 
       if (hijriMonth !== thisHijriMonth.value) nextHijriMonth.value = hijriMonth
 
-      let date = dateObj.value.getDate()
-
       days.push({
-        name: daysOfTheWeek[dateObj.value.getDay()],
-        number: date,
+        name: daysOfTheWeek[date.getDay()],
+        number: date.getDate(),
         hijriNumber: hijriNum,
       })
-      
-      dateObj.value.setDate(date + 1)
-      monthNum = dateObj.value.getMonth()
+
+      date.setDate(date.getDate() + 1)
     }
 
     setTimesData(days)
 
-    tableRowData = days
+    tableRowData.value = days
   }
 
   function setTimesData(days) {
@@ -266,14 +273,15 @@
         asrJamaaah: '12:00',
         maghrib: '12:00',
         isha: '12:00',
-        ishaJamaaah: '12:00'
+        ishaJamaaah: '12:00',
+        ...props.data?.[day.number]
       }
     })
   }
 
   function saveTimes() {
     const data = {
-      month: props.month.value,
+      month: props.month,
       year: props.year,
       data: JSON.parse(JSON.stringify(times.value))
     }
@@ -304,7 +312,6 @@
   }
 
   onMounted(() => {
-    if (!props.data) buildTableRowData()
-    else tableRowData = props.data
+    buildTableRowData()
   })
 </script>

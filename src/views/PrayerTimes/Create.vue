@@ -10,7 +10,6 @@
         density="compact"
         label="Month"
         :items="months"
-        return-object
       />
     </v-col>
     <v-col cols="6">
@@ -27,6 +26,7 @@
 
 <script>
   import TimetableMonth from './components/TimetableMonth'
+  import { getMonthName } from '@/helpers/timetables'
 
   export default {
     components: {
@@ -36,60 +36,14 @@
       return {
         selectedYear: new Date().getFullYear().toString(),
         selectedMonth: null,
-        months: [
-          {
-            title: 'January',
-            value: 0
-          },
-          {
-            title: 'February',
-            value: 1
-          },
-          {
-            title: 'March',
-            value: 2
-          },
-          {
-            title: 'April',
-            value: 3
-          },
-          {
-            title: 'May',
-            value: 4
-          },
-          {
-            title: 'June',
-            value: 5
-          },
-          {
-            title: 'July',
-            value: 6
-          },
-          {
-            title: 'August',
-            value: 7
-          },
-          {
-            title: 'September',
-            value: 8
-          },
-          {
-            title: 'October',
-            value: 9
-          },
-          {
-            title: 'November',
-            value: 10
-          },
-          {
-            title: 'December',
-            value: 11
-          }
-        ] 
+        months: Array.from({ length: 12 }, (_, i) => ({
+          title: getMonthName(i + 1),
+          value: i + 1
+        }))
       }
     },
     mounted() {
-      this.selectedMonth = this.months[new Date().getMonth()]
+      this.selectedMonth = new Date().getMonth() + 1
     }
   }
 </script>
